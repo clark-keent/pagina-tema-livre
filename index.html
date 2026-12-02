@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clube de Leitura</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Clube de Leitura</h1>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#livros">Livros</a>
+      <a href="#calculadora">Calculadora</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="sobre">
+      <h2>Sobre o clube</h2>
+      <img src="img/leitor.svg" alt="Desenho de uma pessoa segurando um livro aberto">
+      <p>O Clube de Leitura reúne estudantes uma vez por semana para conversar sobre livros, trocar indicações e incentivar o hábito de ler.</p>
+    </section>
+
+    <section id="livros">
+      <h2>Livros do mês</h2>
+      <img src="img/livros.svg" alt="Desenho de uma estante com livros coloridos">
+      <ul>
+        <li>Dom Casmurro — Machado de Assis</li>
+        <li>O Pequeno Príncipe — Antoine de Saint-Exupéry</li>
+        <li>Capitães da Areia — Jorge Amado</li>
+      </ul>
+    </section>
+
+    <section id="calculadora">
+      <h2>Calculadora de leitura</h2>
+      <p>Descubra em quantos dias você termina o seu livro.</p>
+      <form id="form-leitura" novalidate>
+        <label for="titulo">Título do livro</label>
+        <input type="text" id="titulo" name="titulo">
+
+        <label for="paginas">Total de páginas</label>
+        <input type="number" id="paginas" name="paginas">
+
+        <label for="porDia">Páginas por dia</label>
+        <input type="number" id="porDia" name="porDia">
+
+        <button type="submit">Calcular</button>
+      </form>
+      <p id="mensagem" role="alert" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Clube de Leitura — projeto escolar</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
