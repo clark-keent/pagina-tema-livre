@@ -43,3 +43,12 @@ Os erros são tratados com `try/catch` e a mensagem aparece na própria página.
 | Dom Casmurro | 100 | 10 | 10 dias | OK |
 
 Depois de um envio recusado, a página continua funcionando e aceita um novo envio.
+
+## Origem das imagens
+
+As imagens `img/livros.svg` e `img/leitor.svg` são desenhos simples em SVG criados para este projeto.
+
+## Uso de inteligência artificial
+
+Este projeto foi feito com ajuda da ferramenta de inteligência artificial Claude (Anthropic), que gerou o código, as imagens SVG e esta documentação.
+Não foi usado código de terceiros.
