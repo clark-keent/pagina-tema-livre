@@ -44,6 +44,13 @@ Os erros são tratados com `try/catch` e a mensagem aparece na própria página.
 
 Depois de um envio recusado, a página continua funcionando e aceita um novo envio.
 
+## Evidências
+
+- Página no computador: `evidencias/E2-computador.png`
+- Página no celular: `evidencias/E3-celular.png`
+- Formulário recusando um envio inválido: `evidencias/E4-invalido.png`
+- Formulário aceitando um envio válido: `evidencias/E4-valido.png`
+
 ## Origem das imagens
 
 As imagens `img/livros.svg` e `img/leitor.svg` são desenhos simples em SVG criados para este projeto.
