@@ -8,28 +8,34 @@ function mostrar(texto, tipo) {
   mensagem.className = tipo;
 }
 
+// Converte o texto do campo em número e confere se é válido
+function lerNumero(texto, nomeCampo) {
+  if (texto.trim() === "") {
+    throw new Error("Preencha o campo " + nomeCampo + ".");
+  }
+  const numero = Number(texto);
+  if (!Number.isInteger(numero) || numero <= 0) {
+    throw new Error("O campo " + nomeCampo + " deve ser um número inteiro maior que zero.");
+  }
+  return numero;
+}
+
 // Trata o envio do formulário sem recarregar a página
 form.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
-  // Lê os campos sem os espaços das pontas
-  const titulo = form.titulo.value.trim();
-  const paginas = form.paginas.value.trim();
-  const porDia = form.porDia.value.trim();
+  // Qualquer erro lançado aqui dentro vira mensagem na página
+  try {
+    const titulo = form.titulo.value.trim();
+    if (titulo === "") {
+      throw new Error("Preencha o título do livro.");
+    }
 
-  // Recusa campos vazios e orienta o usuário
-  if (titulo === "") {
-    mostrar("Preencha o título do livro.", "erro");
-    return;
-  }
-  if (paginas === "") {
-    mostrar("Preencha o total de páginas.", "erro");
-    return;
-  }
-  if (porDia === "") {
-    mostrar("Preencha as páginas por dia.", "erro");
-    return;
-  }
+    const paginas = lerNumero(form.paginas.value, "Total de páginas");
+    const porDia = lerNumero(form.porDia.value, "Páginas por dia");
 
-  mostrar("Formulário enviado.", "sucesso");
+    mostrar("Dados válidos: " + paginas + " páginas, " + porDia + " por dia.", "sucesso");
+  } catch (erro) {
+    mostrar(erro.message, "erro");
+  }
 });
