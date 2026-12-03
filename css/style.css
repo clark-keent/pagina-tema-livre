@@ -66,6 +66,19 @@ button {
   cursor: pointer;
 }
 
+/* Botão escurece ao passar o mouse */
+button:hover {
+  background: #6e4520;
+}
+
+/* Contorno visível ao navegar com o teclado (acessibilidade) */
+input:focus,
+button:focus,
+nav a:focus {
+  outline: 3px solid #f39c12;
+  outline-offset: 2px;
+}
+
 /* Mensagens de erro e de sucesso */
 .erro {
   color: #c0392b;
