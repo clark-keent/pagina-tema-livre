@@ -34,7 +34,14 @@ form.addEventListener("submit", function (evento) {
     const paginas = lerNumero(form.paginas.value, "Total de páginas");
     const porDia = lerNumero(form.porDia.value, "Páginas por dia");
 
-    mostrar("Dados válidos: " + paginas + " páginas, " + porDia + " por dia.", "sucesso");
+    // Não faz sentido ler mais páginas por dia do que o livro tem
+    if (porDia > paginas) {
+      throw new Error("Páginas por dia não pode ser maior que o total de páginas.");
+    }
+
+    // Calcula os dias arredondando para cima
+    const dias = Math.ceil(paginas / porDia);
+    mostrar("Você termina \"" + titulo + "\" em " + dias + " dia(s).", "sucesso");
   } catch (erro) {
     mostrar(erro.message, "erro");
   }
