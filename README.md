@@ -29,3 +29,17 @@ Regras de validação:
 Resultado: dias = total de páginas ÷ páginas por dia (arredondado para cima).
 
 Os erros são tratados com `try/catch` e a mensagem aparece na própria página.
+
+## Testes realizados
+
+| Título | Páginas | Por dia | Resultado esperado | Resultado obtido |
+|---|---|---|---|---|
+| (vazio) | (vazio) | (vazio) | Erro: preencha o título | OK |
+| Dom Casmurro | (vazio) | 10 | Erro: preencha Total de páginas | OK |
+| Dom Casmurro | -5 | 10 | Erro: número inteiro maior que zero | OK |
+| Dom Casmurro | 2.5 | 1 | Erro: número inteiro maior que zero | OK |
+| Dom Casmurro | 100 | 200 | Erro: por dia maior que o total | OK |
+| Dom Casmurro | 256 | 20 | 13 dias | OK |
+| Dom Casmurro | 100 | 10 | 10 dias | OK |
+
+Depois de um envio recusado, a página continua funcionando e aceita um novo envio.
